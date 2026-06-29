@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Flood Guard — Sign in</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+<script>
+ tailwind.config={theme:{extend:{
+  colors:{ brand:{DEFAULT:'#1366E3','600':'#1158C9','700':'#0E47A1',navy:'#0B2E66'}, accent:'#F4B72A',
+    ink:'#0E1726', muted:'#647088', line:'#E6E9F1', canvas:'#F4F6FB',
+    risk:{low:'#15A35B',moderate:'#E8A93C',high:'#F06A2A',severe:'#E11D2E'} },
+  fontFamily:{ display:['"Plus Jakarta Sans"','sans-serif'], sans:['Inter','sans-serif'] } }}}
+</script>
+<style>
+ body{font-family:Inter,sans-serif}.font-display{font-family:'Plus Jakarta Sans',sans-serif}
+ .material-symbols-rounded{font-variation-settings:'FILL' 0,'wght' 500,'GRAD' 0,'opsz' 24;vertical-align:middle}
+ .fill{font-variation-settings:'FILL' 1,'wght' 500}
+ .brandbg{background:radial-gradient(120% 90% at 0% 0%, #154a9e 0%, #0B2E66 55%, #081f47 100%)}
+</style>
+</head>
+<body class="bg-canvas text-ink min-h-screen">
+<div class="min-h-screen grid lg:grid-cols-2">
+
+  <!-- brand panel -->
+  <aside class="brandbg text-white relative hidden lg:flex flex-col justify-between p-12 overflow-hidden">
+    <svg class="absolute inset-x-0 bottom-0 w-full opacity-20" viewBox="0 0 800 200" preserveAspectRatio="none"><path d="M0,120 C150,60 300,180 450,120 C600,60 700,150 800,110 L800,200 L0,200Z" fill="#1366E3"/><path d="M0,150 C150,100 320,200 480,150 C640,100 720,180 800,150 L800,200 L0,200Z" fill="#154a9e"/></svg>
+    <div class="flex items-center gap-2.5 relative"><span class="w-9 h-9 grid place-items-center rounded-xl bg-brand"><span class="material-symbols-rounded fill text-[22px]">flood</span></span><span class="font-display font-800 text-[22px]">Flood Guard</span></div>
+    <div class="relative max-w-md">
+      <p class="text-accent font-bold tracking-[.18em] text-[12px] mb-3">EARLY WARNING, IN TIME</p>
+      <h1 class="font-display font-800 text-[38px] leading-[1.1]">Know before the water comes.</h1>
+      <p class="text-white/70 mt-4 text-[16px] leading-relaxed">Flood-risk and waterborne-disease alerts for your parish — and the console that lets city authorities reach you in seconds.</p>
+      <div class="mt-7 flex flex-wrap gap-2 text-[13px]">
+        <span class="px-3 py-1 rounded-full bg-white/8 ring-1 ring-white/15">Kampala</span><span class="px-3 py-1 rounded-full bg-white/8 ring-1 ring-white/15">Jinja</span><span class="px-3 py-1 rounded-full bg-white/8 ring-1 ring-white/15">Mbale</span><span class="px-3 py-1 rounded-full bg-white/8 ring-1 ring-white/15">Gulu</span><span class="px-3 py-1 rounded-full bg-white/8 ring-1 ring-white/15">Arua</span><span class="px-3 py-1 rounded-full bg-white/8 ring-1 ring-white/15">Mbarara</span>
+      </div>
+    </div>
+    <p class="text-white/45 text-[13px] relative">Powered by <span class="text-accent font-semibold">Sauti Data Lab</span> · 170,000+ Kampalans hit by floods yearly (World Bank, 2022)</p>
+  </aside>
+
+  <!-- form -->
+  <main class="flex items-center justify-center p-6 sm:p-12">
+    <div class="w-full max-w-md">
+      <div class="flex items-center gap-2.5 lg:hidden mb-8"><span class="w-9 h-9 grid place-items-center rounded-xl bg-brand text-white"><span class="material-symbols-rounded fill text-[22px]">flood</span></span><span class="font-display font-800 text-[20px]">Flood Guard</span></div>
+
+      <div class="grid grid-cols-2 p-1 rounded-xl bg-canvas ring-1 ring-line mb-8">
+        <button id="t1" onclick="mode('in')" class="h-10 rounded-lg text-[14px] font-semibold bg-brand text-white">Sign in</button>
+        <button id="t2" onclick="mode('up')" class="h-10 rounded-lg text-[14px] font-semibold text-muted">Create account</button>
+      </div>
+
+      <!-- sign in -->
+      <form id="f-in" class="space-y-4">
+        <h2 class="font-display font-800 text-[24px]">Welcome back</h2>
+        <div><label class="block text-[13px] font-medium text-muted mb-1.5">Email or phone</label><input class="w-full h-11 rounded-xl ring-1 ring-line border-0 px-3 focus:ring-2 focus:ring-brand" placeholder="amina@example.com"/></div>
+        <div><div class="flex justify-between mb-1.5"><label class="text-[13px] font-medium text-muted">Password</label><a class="text-[13px] text-brand font-medium">Forgot?</a></div><input type="password" class="w-full h-11 rounded-xl ring-1 ring-line border-0 px-3 focus:ring-2 focus:ring-brand" placeholder="••••••••"/></div>
+        <label class="flex items-center gap-2 text-[13px] text-muted"><input type="checkbox" class="rounded text-brand focus:ring-brand"/>Keep me signed in</label>
+        <a href="resident-home.html" class="w-full h-12 rounded-xl bg-brand text-white font-display font-700 flex items-center justify-center">Sign in</a>
+      </form>
+
+      <!-- sign up -->
+      <form id="f-up" class="space-y-4 hidden">
+        <h2 class="font-display font-800 text-[24px]">Create your account</h2>
+        <div>
+          <label class="block text-[13px] font-medium text-muted mb-2">I am a…</label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" data-role="resident" onclick="role('resident')" class="role text-left p-3 rounded-xl ring-2 ring-brand bg-brand/5"><span class="material-symbols-rounded fill text-brand">person</span><p class="font-display font-700 text-[14px] mt-1">Resident</p><p class="text-[12px] text-muted">Get alerts for my area</p></button>
+            <button type="button" data-role="operator" onclick="role('operator')" class="role text-left p-3 rounded-xl ring-1 ring-line"><span class="material-symbols-rounded text-muted">shield_person</span><p class="font-display font-700 text-[14px] mt-1">Authority</p><p class="text-[12px] text-muted">Monitor &amp; broadcast</p></button>
+            <button type="button" data-role="health" onclick="role('health')" class="role text-left p-3 rounded-xl ring-1 ring-line"><span class="material-symbols-rounded text-muted">vaccines</span><p class="font-display font-700 text-[14px] mt-1">Health official</p><p class="text-[12px] text-muted">Disease advisories</p></button>
+            <button type="button" data-role="admin" onclick="role('admin')" class="role text-left p-3 rounded-xl ring-1 ring-line"><span class="material-symbols-rounded text-muted">admin_panel_settings</span><p class="font-display font-700 text-[14px] mt-1">Admin</p><p class="text-[12px] text-muted">Manage the system</p></button>
+          </div>
+        </div>
+        <div id="pending" class="hidden flex gap-2 items-start p-3 rounded-xl bg-accent/10 ring-1 ring-accent/30 text-[13px]"><span class="material-symbols-rounded fill text-accent text-[20px]">hourglass_top</span><span class="text-ink/80">Authority, Health &amp; Admin accounts need <b>administrator approval</b> first. You'll see a "pending approval" screen after signing up.</span></div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="block text-[13px] font-medium text-muted mb-1.5">Full name</label><input class="w-full h-11 rounded-xl ring-1 ring-line border-0 px-3 focus:ring-2 focus:ring-brand"/></div>
+          <div><label class="block text-[13px] font-medium text-muted mb-1.5">Phone</label><input class="w-full h-11 rounded-xl ring-1 ring-line border-0 px-3 focus:ring-2 focus:ring-brand"/></div>
+        </div>
+        <div id="loc"><label class="block text-[13px] font-medium text-muted mb-1.5">My city &amp; parish</label><select class="w-full h-11 rounded-xl ring-1 ring-line border-0 px-3 focus:ring-2 focus:ring-brand"><option>Kampala — Bwaise (Kawempe)</option><option>Kampala — Ndeeba</option><option>Jinja — Walukuba</option><option>Mbale — Namatala</option><option>Gulu — Layibi</option></select></div>
+        <div><label class="block text-[13px] font-medium text-muted mb-1.5">Email</label><input type="email" class="w-full h-11 rounded-xl ring-1 ring-line border-0 px-3 focus:ring-2 focus:ring-brand"/></div>
+        <div><label class="block text-[13px] font-medium text-muted mb-1.5">Password</label><input type="password" class="w-full h-11 rounded-xl ring-1 ring-line border-0 px-3 focus:ring-2 focus:ring-brand"/></div>
+        <a href="resident-home.html" class="w-full h-12 rounded-xl bg-brand text-white font-display font-700 flex items-center justify-center">Create account</a>
+        <p class="text-[12px] text-muted text-center">No social login. We never share your location data.</p>
+      </form>
+    </div>
+  </main>
+</div>
+
+<!-- prototype tour -->
+<div style="position:fixed;right:20px;bottom:20px;z-index:9999" class="font-sans">
+  <div class="flex items-center gap-1 rounded-full bg-ink text-white shadow-xl pl-1 pr-1 py-1">
+    <a href="index.html" class="w-9 h-9 grid place-items-center rounded-full hover:bg-white/15"><span class="material-symbols-rounded">chevron_left</span></a>
+    <a href="index.html" class="px-2 text-[12px] font-semibold tracking-wide">1 / 7</a>
+    <a href="resident-home.html" class="w-9 h-9 grid place-items-center rounded-full hover:bg-white/15"><span class="material-symbols-rounded">chevron_right</span></a>
+  </div>
+</div>
+<script>
+ function mode(m){const inOn=m==='in';
+  f_in.classList.toggle('hidden',!inOn);f_up.classList.toggle('hidden',inOn);
+  t1.className="h-10 rounded-lg text-[14px] font-semibold "+(inOn?"bg-brand text-white":"text-muted");
+  t2.className="h-10 rounded-lg text-[14px] font-semibold "+(!inOn?"bg-brand text-white":"text-muted");}
+ function role(r){document.querySelectorAll('.role').forEach(el=>{const on=el.dataset.role===r;
+  el.className="role text-left p-3 rounded-xl "+(on?"ring-2 ring-brand bg-brand/5":"ring-1 ring-line");
+  const ic=el.querySelector('.material-symbols-rounded');ic.classList.toggle('text-brand',on);ic.classList.toggle('text-muted',!on);ic.classList.toggle('fill',on);});
+  pending.classList.toggle('hidden',r==='resident');loc.classList.toggle('hidden',r!=='resident');}
+ document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')location.href='resident-home.html';if(e.key==='ArrowLeft')location.href='index.html'});
+</script>
+</body>
+</html>

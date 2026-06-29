@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Flood Guard — Proposed Interfaces</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+<script>
+ tailwind.config={theme:{extend:{
+  colors:{ brand:{DEFAULT:'#1366E3','600':'#1158C9','700':'#0E47A1',navy:'#0B2E66'}, accent:'#F4B72A',
+    ink:'#0E1726', muted:'#647088', line:'#E6E9F1', canvas:'#F4F6FB',
+    risk:{low:'#15A35B',moderate:'#E8A93C',high:'#F06A2A',severe:'#E11D2E'} },
+  fontFamily:{ display:['"Plus Jakarta Sans"','sans-serif'], sans:['Inter','sans-serif'] },
+  boxShadow:{ card:'0 1px 2px rgba(16,24,40,.05),0 12px 30px -16px rgba(16,24,40,.22)' } }}}
+</script>
+<style>
+ body{font-family:Inter,sans-serif}.font-display{font-family:'Plus Jakarta Sans',sans-serif}
+ .material-symbols-rounded{font-variation-settings:'FILL' 0,'wght' 500,'GRAD' 0,'opsz' 24;vertical-align:middle}
+ .fill{font-variation-settings:'FILL' 1,'wght' 500}
+ .hero{background:radial-gradient(120% 90% at 100% 0%, #154a9e 0%, #0B2E66 60%, #081f47 100%)}
+</style>
+</head>
+<body class="bg-canvas text-ink">
+
+<!-- hero -->
+<header class="hero text-white">
+  <div class="max-w-6xl mx-auto px-6 py-14">
+    <div class="flex items-center gap-2.5 mb-8"><span class="w-9 h-9 grid place-items-center rounded-xl bg-brand"><span class="material-symbols-rounded fill text-[22px]">flood</span></span><span class="font-display font-800 text-[20px]">Flood Guard</span><span class="ml-2 text-[11px] font-bold text-accent ring-1 ring-accent/40 rounded-full px-2.5 py-1">PROPOSED MVP · DESIGN REFERENCE</span></div>
+    <h1 class="font-display font-800 text-[40px] sm:text-[48px] leading-[1.05] max-w-3xl">From a one-way "Roadside Broadcast" to a two-sided flood-alert pipeline.</h1>
+    <p class="text-white/75 mt-5 max-w-2xl text-[17px] leading-relaxed">Authorities <b class="text-white">compose &amp; broadcast</b> alerts; residents <b class="text-white">receive</b> them, see what to do, find safe routes, and <b class="text-white">report flooding</b> back. Smartphone-first · Uganda-first (multi-city) · React + Mapbox.</p>
+    <div class="flex flex-wrap items-center gap-3 mt-8">
+      <a href="auth.html" class="h-12 px-6 rounded-xl bg-accent text-ink font-display font-700 flex items-center gap-2">Start the prototype tour <span class="material-symbols-rounded">arrow_forward</span></a>
+      <span class="text-white/60 text-[13px]">7 screens · use the <b class="text-white">‹ ›</b> control or arrow keys to move between them</span>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-6 py-12">
+
+  <!-- account -->
+  <h2 class="text-[12px] font-bold tracking-widest text-muted mb-4">ACCOUNT</h2>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
+    <a href="auth.html" class="group rounded-2xl bg-white ring-1 ring-line shadow-card p-5 hover:-translate-y-1 transition">
+      <span class="w-10 h-10 grid place-items-center rounded-xl bg-brand/10 text-brand"><span class="material-symbols-rounded fill">login</span></span>
+      <h3 class="font-display font-700 text-[16px] mt-3">Sign in / Sign up <span class="text-muted font-sans font-normal text-[13px]">· 1</span></h3>
+      <p class="text-muted text-[13px] mt-1">Role-aware: Resident is instant; Operator / Health / Admin → pending approval. No social login.</p>
+    </a>
+  </div>
+
+  <!-- resident -->
+  <div class="flex items-center gap-2 mb-1"><span class="material-symbols-rounded fill text-brand text-[20px]">smartphone</span><h2 class="text-[12px] font-bold tracking-widest text-muted">RESIDENT — mobile app</h2></div>
+  <p class="text-muted text-[14px] mb-4">Amina in Bwaise: know my risk → get warned → know what to do → stay safe → report back.</p>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+    <a href="resident-home.html" class="group rounded-2xl bg-white ring-1 ring-line shadow-card p-5 hover:-translate-y-1 transition"><span class="w-10 h-10 grid place-items-center rounded-xl bg-brand/10 text-brand"><span class="material-symbols-rounded fill">home</span></span><h3 class="font-display font-700 text-[16px] mt-3">Home <span class="text-muted font-sans font-normal text-[13px]">· 2</span></h3><p class="text-muted text-[13px] mt-1">My-parish risk, active-alert banner, health watch, roads to avoid.</p></a>
+    <a href="resident-alert.html" class="group rounded-2xl bg-white ring-1 ring-line shadow-card p-5 hover:-translate-y-1 transition"><span class="w-10 h-10 grid place-items-center rounded-xl bg-risk-severe/10 text-risk-severe"><span class="material-symbols-rounded fill">flood</span></span><h3 class="font-display font-700 text-[16px] mt-3">Active warning <span class="text-muted font-sans font-normal text-[13px]">· 3</span></h3><p class="text-muted text-[13px] mt-1">Full-bleed emergency mode: numbered actions, safe route, shelter, health.</p></a>
+    <a href="resident-map.html" class="group rounded-2xl bg-white ring-1 ring-line shadow-card p-5 hover:-translate-y-1 transition"><span class="w-10 h-10 grid place-items-center rounded-xl bg-brand/10 text-brand"><span class="material-symbols-rounded fill">map</span></span><h3 class="font-display font-700 text-[16px] mt-3">Live map <span class="text-muted font-sans font-normal text-[13px]">· 4</span></h3><p class="text-muted text-[13px] mt-1">Risk choropleth, flooded roads, shelters, reports, safe route (Mapbox).</p></a>
+    <a href="resident-report.html" class="group rounded-2xl bg-white ring-1 ring-line shadow-card p-5 hover:-translate-y-1 transition"><span class="w-10 h-10 grid place-items-center rounded-xl bg-accent/15 text-accent"><span class="material-symbols-rounded fill">add_alert</span></span><h3 class="font-display font-700 text-[16px] mt-3">Report flooding <span class="text-muted font-sans font-normal text-[13px]">· 5</span></h3><p class="text-muted text-[13px] mt-1">"You are the sensor." 3-tap report, works offline.</p></a>
+  </div>
+
+  <!-- authority -->
+  <div class="flex items-center gap-2 mb-1"><span class="material-symbols-rounded fill text-brand text-[20px]">desktop_windows</span><h2 class="text-[12px] font-bold tracking-widest text-muted">AUTHORITY — operations console</h2></div>
+  <p class="text-muted text-[14px] mb-4">David at the KCCA disaster desk: monitor → decide → broadcast → triage.</p>
+  <div class="grid sm:grid-cols-2 gap-5 mb-12">
+    <a href="authority-dashboard.html" class="group rounded-2xl bg-white ring-1 ring-line shadow-card p-5 hover:-translate-y-1 transition"><span class="w-10 h-10 grid place-items-center rounded-xl bg-brand/10 text-brand"><span class="material-symbols-rounded fill">space_dashboard</span></span><h3 class="font-display font-700 text-[16px] mt-3">Operator dashboard <span class="text-muted font-sans font-normal text-[13px]">· 6</span></h3><p class="text-muted text-[13px] mt-1">Live city risk, KPIs, rainfall nowcast, report triage, disease-risk.</p></a>
+    <a href="authority-broadcast.html" class="group rounded-2xl bg-white ring-1 ring-line shadow-card p-5 hover:-translate-y-1 transition"><span class="w-10 h-10 grid place-items-center rounded-xl bg-risk-severe/10 text-risk-severe"><span class="material-symbols-rounded fill">campaign</span></span><h3 class="font-display font-700 text-[16px] mt-3">Compose &amp; broadcast <span class="text-muted font-sans font-normal text-[13px]">· 7</span></h3><p class="text-muted text-[13px] mt-1">Pick parishes, severity, templated message, live device preview, confirm-to-send.</p></a>
+  </div>
+
+  <footer class="border-t border-line pt-6 text-[13px] text-muted flex flex-wrap items-center justify-between gap-3">
+    <span>Static, clickable design reference — colours &amp; components carry into the React + Vite + Tailwind + Mapbox build.</span>
+    <span>Powered by <span class="text-accent font-semibold">Sauti Data Lab</span></span>
+  </footer>
+</main>
+</body>
+</html>

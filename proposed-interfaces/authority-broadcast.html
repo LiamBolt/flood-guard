@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Flood Guard — Compose &amp; Broadcast</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+<script>
+ tailwind.config={theme:{extend:{
+  colors:{ brand:{DEFAULT:'#1366E3','600':'#1158C9','700':'#0E47A1',navy:'#0B2E66'}, accent:'#F4B72A',
+    ink:'#0E1726', muted:'#647088', line:'#E6E9F1', canvas:'#F4F6FB',
+    risk:{low:'#15A35B',moderate:'#E8A93C',high:'#F06A2A',severe:'#E11D2E'} },
+  fontFamily:{ display:['"Plus Jakarta Sans"','sans-serif'], sans:['Inter','sans-serif'] },
+  boxShadow:{ card:'0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.06)' } }}}
+</script>
+<style>
+ body{font-family:Inter,sans-serif}.font-display{font-family:'Plus Jakarta Sans',sans-serif}
+ .material-symbols-rounded{font-variation-settings:'FILL' 0,'wght' 500,'GRAD' 0,'opsz' 24;vertical-align:middle}
+ .fill{font-variation-settings:'FILL' 1,'wght' 500}
+</style>
+</head>
+<body class="bg-canvas text-ink">
+<div class="flex min-h-screen">
+
+  <!-- slim nav -->
+  <aside class="w-16 xl:w-64 shrink-0 bg-brand-navy text-white hidden lg:flex flex-col">
+    <div class="h-16 px-5 flex items-center gap-2.5 border-b border-white/10"><span class="w-8 h-8 grid place-items-center rounded-lg bg-brand"><span class="material-symbols-rounded fill text-[20px]">flood</span></span><span class="font-display font-800 text-[17px] hidden xl:block">Flood Guard</span></div>
+    <nav class="flex-1 p-3 space-y-0.5 text-[14px]">
+      <a href="authority-dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-white/70 hover:bg-white/5"><span class="material-symbols-rounded text-[20px]">space_dashboard</span><span class="hidden xl:block">Dashboard</span></a>
+      <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-white/10 font-semibold"><span class="material-symbols-rounded fill text-[20px]">campaign</span><span class="hidden xl:block">Compose alert</span></a>
+      <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-white/70 hover:bg-white/5"><span class="material-symbols-rounded text-[20px]">history</span><span class="hidden xl:block">Alert history</span></a>
+      <a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-white/70 hover:bg-white/5"><span class="material-symbols-rounded text-[20px]">inbox</span><span class="hidden xl:block">Report queue</span></a>
+    </nav>
+  </aside>
+
+  <div class="flex-1 min-w-0">
+    <header class="h-16 bg-white border-b border-line sticky top-0 z-20 flex items-center gap-3 px-6">
+      <a href="authority-dashboard.html" class="w-10 h-10 grid place-items-center rounded-full hover:bg-canvas text-muted"><span class="material-symbols-rounded">arrow_back</span></a>
+      <div><h1 class="font-display font-800 text-[18px] leading-tight">Compose &amp; broadcast alert</h1><p class="text-[12px] text-muted">Kampala · David K. (Operator)</p></div>
+      <span class="ml-auto flex items-center gap-1.5 text-[12px] text-muted"><span class="material-symbols-rounded text-[18px]">cloud_done</span>Draft saved</span>
+    </header>
+
+    <main class="p-6 grid lg:grid-cols-[1fr_400px] gap-6 max-w-[1240px]">
+
+      <!-- compose -->
+      <div class="space-y-5">
+        <div class="flex items-start gap-2.5 rounded-2xl bg-accent/8 ring-1 ring-accent/25 p-3.5 text-[13px]">
+          <span class="material-symbols-rounded fill text-accent text-[20px]">auto_awesome</span>
+          <p class="text-ink/80"><b>Flood Guard AI suggests a WARNING.</b> Rainfall peak (~32 mm/h) over Lubigi catchment at +3h crosses the flash-flood threshold for Bwaise &amp; Kalerwe. <button class="text-brand font-semibold">Apply suggestion</button></p>
+        </div>
+
+        <section class="rounded-2xl bg-white ring-1 ring-line shadow-card p-5">
+          <h2 class="font-display font-700 text-[15px]">1 · Affected area</h2>
+          <p class="text-[13px] text-muted mt-0.5 mb-4">Select parishes on the map or list. Reach is estimated from subscribed residents.</p>
+          <div class="grid sm:grid-cols-[1fr_190px] gap-4">
+            <div class="h-48 rounded-xl ring-1 ring-line overflow-hidden relative">
+              <svg viewBox="0 0 420 192" class="w-full h-full"><rect width="420" height="192" fill="#EAEEF4"/>
+                <g stroke="#fff" stroke-width="6"><path d="M0,80 L420,72"/><path d="M210,0 L230,192"/></g>
+                <path d="M30,30 Q140,12 200,52 L190,110 Q90,98 40,120 Z" fill="#E11D2E" fill-opacity=".4" stroke="#E11D2E"/>
+                <path d="M230,40 Q330,30 380,72 L372,132 Q280,120 240,140 Z" fill="#E11D2E" fill-opacity=".4" stroke="#E11D2E"/>
+                <text x="95" y="78" fill="#7a1018" font-size="11" font-weight="700" font-family="Inter">Bwaise II ✓</text>
+                <text x="280" y="92" fill="#7a1018" font-size="11" font-weight="700" font-family="Inter">Kalerwe ✓</text>
+              </svg>
+              <span class="absolute bottom-2 right-2 text-[11px] text-muted bg-white/70 rounded px-1.5">Mapbox · click to toggle</span>
+            </div>
+            <div class="space-y-2">
+              <p class="text-[11px] font-bold text-muted uppercase tracking-wide">Selected (2)</p>
+              <div class="flex items-center justify-between h-10 px-3 rounded-lg bg-brand/8 ring-1 ring-brand/30 text-[13px] font-medium">Bwaise II<span class="material-symbols-rounded text-[16px] text-muted">close</span></div>
+              <div class="flex items-center justify-between h-10 px-3 rounded-lg bg-brand/8 ring-1 ring-brand/30 text-[13px] font-medium">Kalerwe<span class="material-symbols-rounded text-[16px] text-muted">close</span></div>
+              <button class="w-full h-10 rounded-lg border border-dashed border-line text-muted text-[12px]">+ Add neighbouring parishes</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="rounded-2xl bg-white ring-1 ring-line shadow-card p-5">
+          <h2 class="font-display font-700 text-[15px] mb-3">2 · Severity &amp; type</h2>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4">
+            <button class="p-3 rounded-xl ring-1 ring-line text-left text-[13px] hover:bg-canvas"><span class="block w-3 h-3 rounded-full bg-brand mb-1.5"></span>Advisory</button>
+            <button class="p-3 rounded-xl ring-1 ring-line text-left text-[13px] hover:bg-canvas"><span class="block w-3 h-3 rounded-full bg-risk-moderate mb-1.5"></span>Watch</button>
+            <button class="p-3 rounded-xl ring-2 ring-risk-severe bg-risk-severe/5 text-left text-[13px] font-bold"><span class="block w-3 h-3 rounded-full bg-risk-severe mb-1.5"></span>Warning</button>
+            <button class="p-3 rounded-xl ring-1 ring-line text-left text-[13px] hover:bg-canvas"><span class="block w-3 h-3 rounded-full bg-risk-low mb-1.5"></span>All clear</button>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button class="h-9 px-3.5 rounded-full ring-2 ring-brand bg-brand/5 text-[13px] font-bold text-brand">Flash flood</button>
+            <button class="h-9 px-3.5 rounded-full ring-1 ring-line text-[13px]">River flood</button>
+            <button class="h-9 px-3.5 rounded-full ring-1 ring-line text-[13px]">Disease advisory</button>
+          </div>
+        </section>
+
+        <section class="rounded-2xl bg-white ring-1 ring-line shadow-card p-5">
+          <div class="flex items-center justify-between mb-3"><h2 class="font-display font-700 text-[15px]">3 · Message</h2><button class="text-[12px] font-semibold text-brand">Use template ▾</button></div>
+          <label class="block text-[12px] font-medium text-muted mb-1">Headline</label>
+          <input value="Flash flooding expected in Bwaise within 2 hours" class="w-full h-11 rounded-xl ring-1 ring-line border-0 px-3 text-[14px] focus:ring-2 focus:ring-brand mb-3"/>
+          <label class="block text-[12px] font-medium text-muted mb-1">Body</label>
+          <textarea rows="3" class="w-full rounded-xl ring-1 ring-line border-0 p-3 text-[14px] focus:ring-2 focus:ring-brand resize-none">Move to higher ground now. Avoid Bombo Rd & Northern Bypass. Nearest shelter: Bwaise P/S. Boil drinking water.</textarea>
+          <div class="mt-3 flex flex-wrap items-center gap-2 text-[12px]">
+            <span class="text-muted">Auto-attach:</span>
+            <label class="flex items-center gap-1.5 h-8 px-2.5 rounded-full ring-1 ring-line"><input type="checkbox" checked class="rounded text-brand focus:ring-brand"/>Safe route</label>
+            <label class="flex items-center gap-1.5 h-8 px-2.5 rounded-full ring-1 ring-line"><input type="checkbox" checked class="rounded text-brand focus:ring-brand"/>Nearest shelter</label>
+            <label class="flex items-center gap-1.5 h-8 px-2.5 rounded-full ring-1 ring-line"><input type="checkbox" checked class="rounded text-brand focus:ring-brand"/>Health precautions</label>
+          </div>
+        </section>
+      </div>
+
+      <!-- preview + send -->
+      <aside class="space-y-4 lg:sticky lg:top-20 self-start">
+        <div class="rounded-2xl bg-white ring-1 ring-line shadow-card p-4">
+          <p class="text-[11px] font-bold text-muted uppercase tracking-wide mb-3">What residents will get</p>
+          <!-- push mock -->
+          <div class="rounded-xl bg-canvas ring-1 ring-line p-3 mb-3">
+            <div class="flex items-center gap-2 mb-1"><span class="w-5 h-5 grid place-items-center rounded bg-brand"><span class="material-symbols-rounded fill text-white text-[14px]">flood</span></span><span class="text-[12px] font-bold">Flood Guard</span><span class="text-[11px] text-muted ml-auto">now</span></div>
+            <p class="text-[13px] font-bold text-risk-severe">⚠ FLOOD WARNING — Bwaise</p>
+            <p class="text-[13px] text-ink/80">Flash flooding expected within 2 hours. Tap for what to do.</p>
+          </div>
+          <!-- in-app mock -->
+          <div class="rounded-xl bg-risk-severe text-white p-3.5 text-center">
+            <span class="material-symbols-rounded fill text-[40px]">flood</span>
+            <p class="text-[11px] font-bold tracking-[.18em] mt-0.5">FLOOD WARNING</p>
+            <p class="font-display font-800 text-[24px] leading-none mt-0.5">Act now</p>
+            <p class="text-[12px] text-white/85 mt-1.5">Move to higher ground now</p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-white ring-1 ring-line shadow-card p-4">
+          <div class="flex items-center justify-between"><span class="text-[13px] text-muted">Estimated reach</span><span class="material-symbols-rounded text-brand text-[20px]">groups</span></div>
+          <p class="font-display font-800 text-[30px] leading-none mt-1.5">38,400 <span class="text-[15px] font-medium text-muted">residents</span></p>
+          <p class="text-[12px] text-muted mt-1.5">2 parishes · push + in-app</p>
+        </div>
+
+        <button onclick="document.getElementById('confirm').classList.remove('hidden')" class="w-full h-13 py-3.5 rounded-xl bg-risk-severe text-white font-display font-800 text-[16px] flex items-center justify-center gap-2 shadow-sm hover:bg-risk-severe/90"><span class="material-symbols-rounded fill">campaign</span>Broadcast warning</button>
+        <p class="text-center text-[11px] text-muted">Sends immediately to 38,400 people. You'll confirm first.</p>
+      </aside>
+    </main>
+  </div>
+</div>
+
+<!-- confirm modal -->
+<div id="confirm" class="hidden fixed inset-0 z-50 bg-ink/40 backdrop-blur-sm grid place-items-center p-5">
+  <div class="w-full max-w-md rounded-2xl bg-white shadow-2xl p-6 ring-1 ring-line">
+    <div class="flex items-center gap-3 mb-4"><span class="w-11 h-11 grid place-items-center rounded-xl bg-risk-severe/10 text-risk-severe"><span class="material-symbols-rounded fill">warning</span></span><h2 class="font-display font-800 text-[20px]">Broadcast this WARNING?</h2></div>
+    <ul class="text-[14px] text-ink/80 space-y-2.5 mb-5">
+      <li class="flex gap-2.5"><span class="material-symbols-rounded text-muted text-[20px]">location_on</span>Bwaise II, Kalerwe (2 parishes)</li>
+      <li class="flex gap-2.5"><span class="material-symbols-rounded text-muted text-[20px]">groups</span>~38,400 residents, immediately</li>
+      <li class="flex gap-2.5"><span class="material-symbols-rounded text-muted text-[20px]">history_edu</span>Logged to audit as David K.</li>
+    </ul>
+    <div class="grid grid-cols-2 gap-3">
+      <button onclick="document.getElementById('confirm').classList.add('hidden')" class="h-12 rounded-xl ring-1 ring-line font-display font-700">Cancel</button>
+      <button onclick="document.getElementById('confirm').classList.add('hidden');document.getElementById('sent').classList.remove('hidden')" class="h-12 rounded-xl bg-risk-severe text-white font-display font-800">Yes, broadcast</button>
+    </div>
+  </div>
+</div>
+
+<!-- sent toast -->
+<div id="sent" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 rounded-xl bg-white ring-1 ring-risk-low/40 shadow-2xl p-4 flex items-center gap-3">
+  <span class="w-10 h-10 grid place-items-center rounded-full bg-risk-low/12 text-risk-low"><span class="material-symbols-rounded fill">check_circle</span></span>
+  <div><p class="text-[14px] font-semibold">Warning broadcast to 38,400 residents</p><p class="text-[12px] text-muted">Alert #FG-2291 · delivering now</p></div>
+</div>
+
+<!-- prototype tour -->
+<div style="position:fixed;right:20px;bottom:20px;z-index:9999" class="font-sans">
+  <div class="flex items-center gap-1 rounded-full bg-ink text-white shadow-xl pl-1 pr-1 py-1">
+    <a href="authority-dashboard.html" class="w-9 h-9 grid place-items-center rounded-full hover:bg-white/15"><span class="material-symbols-rounded">chevron_left</span></a>
+    <a href="index.html" class="px-2 text-[12px] font-semibold tracking-wide">7 / 7</a>
+    <a href="index.html" class="w-9 h-9 grid place-items-center rounded-full hover:bg-white/15"><span class="material-symbols-rounded">done</span></a>
+  </div>
+</div>
+<script>document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')location.href='index.html';if(e.key==='ArrowLeft')location.href='authority-dashboard.html'});</script>
+</body>
+</html>

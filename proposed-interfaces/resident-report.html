@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Flood Guard — Report Flooding</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+<script>
+ tailwind.config={theme:{extend:{
+  colors:{ brand:{DEFAULT:'#1366E3','600':'#1158C9','700':'#0E47A1',navy:'#0B2E66'}, accent:'#F4B72A',
+    ink:'#0E1726', muted:'#647088', line:'#E6E9F1', canvas:'#F4F6FB',
+    risk:{low:'#15A35B',moderate:'#E8A93C',high:'#F06A2A',severe:'#E11D2E'} },
+  fontFamily:{ display:['"Plus Jakarta Sans"','sans-serif'], sans:['Inter','sans-serif'] },
+  boxShadow:{ card:'0 1px 2px rgba(16,24,40,.05),0 10px 30px -16px rgba(16,24,40,.20)' } }}}
+</script>
+<style>
+ body{font-family:Inter,sans-serif}.font-display{font-family:'Plus Jakarta Sans',sans-serif}
+ .material-symbols-rounded{font-variation-settings:'FILL' 0,'wght' 500,'GRAD' 0,'opsz' 24;vertical-align:middle}
+ .fill{font-variation-settings:'FILL' 1,'wght' 500}
+ .page{background:radial-gradient(120% 60% at 50% 0%, #e8edf6 0%, #dde3ee 100%)}
+</style>
+</head>
+<body class="page min-h-screen flex justify-center py-6 text-ink">
+
+<div class="w-[400px] rounded-[2.2rem] shadow-card overflow-hidden ring-1 ring-black/5 relative bg-canvas pb-28">
+
+  <div class="flex items-center justify-between px-6 pt-3 pb-1 text-[12px] font-semibold text-ink/80"><span>14:31</span><div class="flex items-center gap-1.5"><span class="material-symbols-rounded text-[16px]">signal_cellular_alt</span><span class="material-symbols-rounded text-[16px]">wifi</span><span class="material-symbols-rounded text-[18px]">battery_full</span></div></div>
+
+  <header class="px-5 pt-1 pb-3 flex items-center gap-3">
+    <a href="resident-home.html" class="w-10 h-10 grid place-items-center rounded-full bg-white shadow-sm ring-1 ring-line"><span class="material-symbols-rounded">close</span></a>
+    <div><p class="font-display font-700 text-[16px] leading-tight">Report flooding</p><p class="text-[12px] text-muted">Helps your neighbours &amp; KCCA</p></div>
+  </header>
+
+  <main class="px-5 space-y-6">
+    <div class="flex items-center gap-2.5 text-[13px] text-ink/80 bg-accent/10 ring-1 ring-accent/30 rounded-2xl p-3">
+      <span class="material-symbols-rounded fill text-accent">campaign</span>You are the sensor — what you see updates the live map in real time.
+    </div>
+
+    <section>
+      <p class="text-[11px] font-bold tracking-[.14em] text-muted mb-2">1 · LOCATION</p>
+      <div class="rounded-2xl bg-white shadow-card overflow-hidden">
+        <div class="h-28 relative bg-canvas">
+          <svg viewBox="0 0 400 120" class="absolute inset-0 w-full h-full"><rect width="400" height="120" fill="#EAEEF4"/><rect x="40" y="20" width="120" height="40" rx="5" fill="#E1E6EE"/><rect x="230" y="40" width="120" height="50" rx="5" fill="#E1E6EE"/><path d="M0,70 L400,80" stroke="#fff" stroke-width="7"/><path d="M150,0 L170,120" stroke="#fff" stroke-width="7"/></svg>
+          <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-full material-symbols-rounded fill text-brand text-[40px]">location_on</span>
+        </div>
+        <div class="flex items-center justify-between p-3"><div><p class="font-display font-700 text-[14px]">Bombo Road, Bwaise</p><p class="text-[12px] text-muted">Auto-detected · GPS ±8 m</p></div><button class="text-[12px] font-semibold text-brand">Adjust</button></div>
+      </div>
+    </section>
+
+    <section>
+      <p class="text-[11px] font-bold tracking-[.14em] text-muted mb-2">2 · HOW DEEP?</p>
+      <div class="grid grid-cols-4 gap-2.5" data-group="depth">
+        <button class="chip flex flex-col items-center gap-1 py-3 rounded-2xl bg-white shadow-card"><span class="material-symbols-rounded text-muted">footprint</span><span class="text-[12px] font-medium">Ankle</span></button>
+        <button class="chip flex flex-col items-center gap-1 py-3 rounded-2xl shadow-card ring-2 ring-brand bg-brand/5" data-on="1"><span class="material-symbols-rounded fill text-brand">water</span><span class="text-[12px] font-bold text-brand">Knee</span></button>
+        <button class="chip flex flex-col items-center gap-1 py-3 rounded-2xl bg-white shadow-card"><span class="material-symbols-rounded text-muted">waves</span><span class="text-[12px] font-medium">Waist</span></button>
+        <button class="chip flex flex-col items-center gap-1 py-3 rounded-2xl bg-white shadow-card"><span class="material-symbols-rounded text-muted">block</span><span class="text-[11px] font-medium leading-none text-center">No pass</span></button>
+      </div>
+    </section>
+
+    <section>
+      <p class="text-[11px] font-bold tracking-[.14em] text-muted mb-2">3 · WHAT'S AFFECTED?</p>
+      <div class="flex flex-wrap gap-2" data-group="affected" data-multi="true">
+        <button class="chip h-10 px-3.5 rounded-full shadow-card ring-2 ring-brand bg-brand/5 text-[13px] font-bold text-brand flex items-center gap-1.5" data-on="1"><span class="material-symbols-rounded text-[18px]">add_road</span>Road</button>
+        <button class="chip h-10 px-3.5 rounded-full bg-white shadow-card text-[13px] font-medium flex items-center gap-1.5"><span class="material-symbols-rounded text-[18px]">house</span>Homes</button>
+        <button class="chip h-10 px-3.5 rounded-full bg-white shadow-card text-[13px] font-medium flex items-center gap-1.5"><span class="material-symbols-rounded text-[18px]">water_damage</span>Drainage</button>
+        <button class="chip h-10 px-3.5 rounded-full bg-white shadow-card text-[13px] font-medium flex items-center gap-1.5"><span class="material-symbols-rounded text-[18px]">directions_bus</span>Transport</button>
+        <button class="chip h-10 px-3.5 rounded-full bg-white shadow-card text-[13px] font-medium flex items-center gap-1.5"><span class="material-symbols-rounded text-[18px]">medical_services</span>People hurt</button>
+      </div>
+    </section>
+
+    <section>
+      <p class="text-[11px] font-bold tracking-[.14em] text-muted mb-2">4 · ADD A PHOTO <span class="font-medium normal-case text-muted/70">(optional)</span></p>
+      <div class="grid grid-cols-2 gap-3">
+        <button class="h-24 rounded-2xl border-2 border-dashed border-line bg-white flex flex-col items-center justify-center gap-1 text-muted"><span class="material-symbols-rounded">photo_camera</span><span class="text-[12px]">Take photo</span></button>
+        <textarea rows="3" placeholder="Anything else? (optional)" class="rounded-2xl bg-white shadow-card border-0 ring-1 ring-line text-[13px] placeholder-muted/60 focus:ring-2 focus:ring-brand resize-none p-3"></textarea>
+      </div>
+    </section>
+  </main>
+
+  <div class="absolute bottom-0 inset-x-0 p-3 bg-white/95 backdrop-blur border-t border-line">
+    <button onclick="document.getElementById('done').classList.remove('hidden')" class="w-full h-13 py-3.5 rounded-xl bg-accent text-ink font-display font-800 text-[16px] flex items-center justify-center gap-2 active:scale-[.99] transition"><span class="material-symbols-rounded fill">send</span>Submit report</button>
+    <p class="text-center text-[11px] text-muted mt-1.5">Takes 5 seconds · works offline, sends when you reconnect</p>
+  </div>
+
+  <!-- success -->
+  <div id="done" class="hidden absolute inset-0 bg-white/96 backdrop-blur grid place-items-center p-8 text-center">
+    <div>
+      <span class="w-20 h-20 grid place-items-center rounded-full bg-risk-low/12 text-risk-low mx-auto"><span class="material-symbols-rounded fill text-[48px]">verified</span></span>
+      <h2 class="font-display font-800 text-[24px] mt-4">Thank you 🙏</h2>
+      <p class="text-muted mt-2 text-[14px]">Your report is on the map and with the KCCA desk. This keeps your neighbours safe.</p>
+      <p class="text-[12px] text-muted/70 mt-3">Report #FG-R-8841</p>
+      <a href="authority-dashboard.html" class="inline-block mt-6 px-6 h-12 leading-[3rem] rounded-xl bg-brand text-white font-display font-700">See it reach the desk →</a>
+    </div>
+  </div>
+</div>
+
+<!-- prototype tour -->
+<div style="position:fixed;right:20px;bottom:20px;z-index:9999" class="font-sans">
+  <div class="flex items-center gap-1 rounded-full bg-ink text-white shadow-xl pl-1 pr-1 py-1">
+    <a href="resident-map.html" class="w-9 h-9 grid place-items-center rounded-full hover:bg-white/15"><span class="material-symbols-rounded">chevron_left</span></a>
+    <a href="index.html" class="px-2 text-[12px] font-semibold tracking-wide">5 / 7</a>
+    <a href="authority-dashboard.html" class="w-9 h-9 grid place-items-center rounded-full hover:bg-white/15"><span class="material-symbols-rounded">chevron_right</span></a>
+  </div>
+</div>
+<script>
+ document.querySelectorAll('[data-group]').forEach(g=>{const multi=g.dataset.multi==='true';
+  g.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{
+    if(!multi)g.querySelectorAll('.chip').forEach(x=>set(x,false));
+    set(b,multi?!b.dataset.on:true);}));});
+ function set(b,on){b.dataset.on=on?'1':'';const pill=b.classList.contains('rounded-full');
+  const base=pill?'chip h-10 px-3.5 rounded-full shadow-card text-[13px] flex items-center gap-1.5 ':'chip flex flex-col items-center gap-1 py-3 rounded-2xl shadow-card ';
+  b.className=base+(on?'ring-2 ring-brand bg-brand/5 font-bold text-brand':'bg-white font-medium');}
+ document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')location.href='authority-dashboard.html';if(e.key==='ArrowLeft')location.href='resident-map.html'});
+</script>
+</body>
+</html>

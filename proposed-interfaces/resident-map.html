@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Flood Guard — Live Map</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+<script>
+ tailwind.config={theme:{extend:{
+  colors:{ brand:{DEFAULT:'#1366E3','600':'#1158C9','700':'#0E47A1',navy:'#0B2E66'}, accent:'#F4B72A',
+    ink:'#0E1726', muted:'#647088', line:'#E6E9F1', canvas:'#F4F6FB',
+    risk:{low:'#15A35B',moderate:'#E8A93C',high:'#F06A2A',severe:'#E11D2E'} },
+  fontFamily:{ display:['"Plus Jakarta Sans"','sans-serif'], sans:['Inter','sans-serif'] },
+  boxShadow:{ card:'0 1px 2px rgba(16,24,40,.06),0 14px 36px -16px rgba(16,24,40,.28)' } }}}
+</script>
+<style>
+ body{font-family:Inter,sans-serif}.font-display{font-family:'Plus Jakarta Sans',sans-serif}
+ .material-symbols-rounded{font-variation-settings:'FILL' 0,'wght' 500,'GRAD' 0,'opsz' 24;vertical-align:middle}
+ .fill{font-variation-settings:'FILL' 1,'wght' 500}
+ .page{background:radial-gradient(120% 60% at 50% 0%, #e8edf6 0%, #dde3ee 100%)}
+ @keyframes ping2{0%{transform:scale(1);opacity:.5}100%{transform:scale(2.8);opacity:0}}
+ .myloc::after{content:"";position:absolute;inset:0;border-radius:9999px;border:2px solid #1366E3;animation:ping2 2.2s ease-out infinite}
+</style>
+</head>
+<body class="page min-h-screen flex justify-center py-6 text-ink">
+
+<div class="w-[400px] rounded-[2.2rem] shadow-card overflow-hidden ring-1 ring-black/5 relative bg-canvas" style="height:760px">
+
+  <!-- MAP (Mapbox GL 'Light' style renders here in the build; styled stand-in) -->
+  <div class="absolute inset-0">
+    <svg viewBox="0 0 400 760" class="w-full h-full" preserveAspectRatio="xMidYMid slice">
+      <rect width="400" height="760" fill="#EAEEF4"/>
+      <!-- blocks -->
+      <g fill="#E1E6EE">
+        <rect x="20" y="70" width="90" height="70" rx="6"/><rect x="130" y="60" width="120" height="60" rx="6"/>
+        <rect x="270" y="80" width="110" height="80" rx="6"/><rect x="30" y="180" width="100" height="90" rx="6"/>
+        <rect x="250" y="200" width="120" height="100" rx="6"/><rect x="40" y="320" width="110" height="120" rx="6"/>
+        <rect x="240" y="360" width="130" height="120" rx="6"/><rect x="60" y="520" width="120" height="120" rx="6"/>
+        <rect x="250" y="540" width="120" height="130" rx="6"/>
+      </g>
+      <!-- water / drainage -->
+      <path d="M-10,300 Q120,340 200,300 T420,330" fill="none" stroke="#9CC6F2" stroke-width="14" stroke-opacity=".7"/>
+      <!-- streets -->
+      <g stroke="#FFFFFF" stroke-width="8" stroke-linecap="round">
+        <path d="M0,160 L400,150"/><path d="M0,480 L400,500"/><path d="M120,0 L150,760"/><path d="M270,0 L300,760"/>
+      </g>
+      <!-- risk choropleth -->
+      <path d="M20,60 Q140,40 250,90 L240,200 Q120,180 30,210 Z" fill="#E11D2E" fill-opacity=".22" stroke="#E11D2E" stroke-opacity=".5"/>
+      <path d="M250,210 Q360,200 390,260 L380,400 Q280,380 250,360 Z" fill="#F06A2A" fill-opacity=".20" stroke="#F06A2A" stroke-opacity=".45"/>
+      <path d="M30,330 Q140,320 200,370 L180,520 Q90,510 40,520 Z" fill="#E8A93C" fill-opacity=".20" stroke="#E8A93C" stroke-opacity=".5"/>
+      <path d="M230,500 Q340,490 390,540 L390,700 L230,700 Z" fill="#15A35B" fill-opacity=".16" stroke="#15A35B" stroke-opacity=".4"/>
+      <!-- flooded road segments -->
+      <path d="M60,155 L210,150" stroke="#E11D2E" stroke-width="8" stroke-linecap="round"/>
+      <path d="M135,170 L148,480" stroke="#F06A2A" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 11"/>
+      <!-- safe route -->
+      <path d="M210,420 Q270,470 290,560 T280,650" fill="none" stroke="#15A35B" stroke-width="5" stroke-dasharray="9 9" stroke-linecap="round"/>
+    </svg>
+
+    <!-- markers -->
+    <div class="absolute" style="left:278px;top:642px"><span class="grid place-items-center w-8 h-8 rounded-full bg-risk-low text-white shadow-lg ring-2 ring-white"><span class="material-symbols-rounded fill text-[18px]">home_pin</span></span></div>
+    <div class="absolute" style="left:70px;top:590px"><span class="grid place-items-center w-8 h-8 rounded-full bg-risk-low text-white shadow-lg ring-2 ring-white"><span class="material-symbols-rounded fill text-[18px]">home_pin</span></span></div>
+    <div class="absolute" style="left:150px;top:175px"><span class="grid place-items-center w-7 h-7 rounded-full bg-accent text-ink font-bold text-[12px] shadow-lg ring-2 ring-white">5</span></div>
+    <div class="absolute myloc" style="left:202px;top:412px"><span class="block w-5 h-5 rounded-full bg-brand ring-[3px] ring-white shadow-lg"></span></div>
+  </div>
+
+  <!-- top search -->
+  <header class="absolute top-0 inset-x-0 p-4">
+    <div class="flex items-center gap-2">
+      <a href="resident-home.html" class="w-11 h-11 grid place-items-center rounded-full bg-white shadow-card text-ink"><span class="material-symbols-rounded">arrow_back</span></a>
+      <div class="flex-1 flex items-center gap-2 h-11 px-4 rounded-full bg-white shadow-card text-muted"><span class="material-symbols-rounded text-[20px]">search</span><span class="text-[13px]">Search a place in Kampala…</span></div>
+    </div>
+    <div class="flex gap-2 mt-3 overflow-x-auto pb-1">
+      <button class="shrink-0 h-9 px-3.5 rounded-full bg-brand text-white text-[12px] font-semibold flex items-center gap-1 shadow-card"><span class="material-symbols-rounded text-[16px]">layers</span>Risk zones</button>
+      <button class="shrink-0 h-9 px-3.5 rounded-full bg-white text-ink text-[12px] font-medium shadow-card">Flooded roads</button>
+      <button class="shrink-0 h-9 px-3.5 rounded-full bg-white text-ink text-[12px] font-medium shadow-card">Shelters</button>
+      <button class="shrink-0 h-9 px-3.5 rounded-full bg-white text-ink text-[12px] font-medium shadow-card">Reports</button>
+    </div>
+  </header>
+
+  <!-- legend -->
+  <div class="absolute left-4 top-36 bg-white rounded-2xl shadow-card p-3 text-[11px] space-y-1.5">
+    <p class="font-bold text-muted tracking-wide mb-1">FLOOD RISK</p>
+    <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-risk-severe"></span>Severe</div>
+    <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-risk-high"></span>High</div>
+    <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-risk-moderate"></span>Moderate</div>
+    <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-risk-low"></span>Low</div>
+  </div>
+
+  <!-- recenter -->
+  <button class="absolute right-4 bottom-56 w-12 h-12 grid place-items-center rounded-full bg-white shadow-card text-brand"><span class="material-symbols-rounded fill">my_location</span></button>
+
+  <!-- bottom sheet -->
+  <div class="absolute bottom-0 inset-x-0 bg-white rounded-t-[1.6rem] shadow-card p-5 pb-6">
+    <div class="w-10 h-1 rounded-full bg-line mx-auto mb-4"></div>
+    <div class="flex items-start gap-3">
+      <span class="w-11 h-11 grid place-items-center rounded-xl bg-risk-low/12 text-risk-low"><span class="material-symbols-rounded fill">home_pin</span></span>
+      <div class="flex-1">
+        <div class="flex items-center gap-2"><h2 class="font-display font-800 text-[17px]">Bwaise Primary School</h2><span class="text-[10px] font-bold text-risk-low bg-risk-low/12 rounded-full px-2 py-0.5">OPEN</span></div>
+        <p class="text-[13px] text-muted">Evacuation shelter · 240/500 spaces free</p>
+        <p class="text-[13px] text-muted">1.2 km · ~15 min walk · avoids flooded roads</p>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 gap-3 mt-4">
+      <button class="h-12 rounded-xl bg-canvas ring-1 ring-line font-display font-700 flex items-center justify-center gap-2"><span class="material-symbols-rounded">call</span>Call</button>
+      <button class="h-12 rounded-xl bg-risk-low text-white font-display font-700 flex items-center justify-center gap-2"><span class="material-symbols-rounded fill">directions_walk</span>Safe route</button>
+    </div>
+  </div>
+</div>
+
+<!-- prototype tour -->
+<div style="position:fixed;right:20px;bottom:20px;z-index:9999" class="font-sans">
+  <div class="flex items-center gap-1 rounded-full bg-ink text-white shadow-xl pl-1 pr-1 py-1">
+    <a href="resident-alert.html" class="w-9 h-9 grid place-items-center rounded-full hover:bg-white/15"><span class="material-symbols-rounded">chevron_left</span></a>
+    <a href="index.html" class="px-2 text-[12px] font-semibold tracking-wide">4 / 7</a>
+    <a href="resident-report.html" class="w-9 h-9 grid place-items-center rounded-full hover:bg-white/15"><span class="material-symbols-rounded">chevron_right</span></a>
+  </div>
+</div>
+<script>document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')location.href='resident-report.html';if(e.key==='ArrowLeft')location.href='resident-alert.html'});</script>
+</body>
+</html>
