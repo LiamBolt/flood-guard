@@ -1,18 +1,13 @@
-# This .gitignore is appropriate for repositories deployed to GitHub Pages and using
-# a Gemfile as specified at https://github.com/github/pages-gem#conventional
+# Flood Guard — only the proposed-interfaces/ folder is published in this repo.
+# Everything else at the project root is ignored so `git status` stays clean.
 
-# Basic Jekyll gitignores (synchronize to Jekyll.gitignore)
-_site/
-.sass-cache/
-.jekyll-cache/
-.jekyll-metadata
+# 1) Ignore every top-level entry...
+/*
 
-# Additional Ruby/bundler ignore for when you run: bundle install
-/vendor
+# 2) ...except the ones we actually track:
+!/.gitignore
+!/proposed-interfaces/
 
-# Specific ignore for GitHub Pages
-# GitHub Pages will always use its own deployed version of pages-gem
-# This means GitHub Pages will NOT use your Gemfile.lock and therefore it is
-# counterproductive to check this file into the repository.
-# Details at https://github.com/github/pages-gem/issues/768
-Gemfile.lock
+# To start publishing something else later, just add another exception, e.g.:
+#   !/MEGA-PROMPT.md
+#   !/IMPROVEMENTS.md
